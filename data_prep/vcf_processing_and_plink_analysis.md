@@ -80,7 +80,7 @@ mv lactose_european.bim lactose_european.original.bim
 awk '{ if ($2 == ".") $2 = "pos" $4; print }' lactose_european.original.bim > lactose_european.bim  
 plink --allow-no-sex --bfile lactose_european --update-sex sex.txt --make-bed --out lactose_european.updated  
 
-plink --allow-no-sex --bfile lactose_european.updated --r2 --ld-window-kb 999999999 --ld-window 9999999 --ld-window-r2 0 --maf 0.001 --out ld/LD_r2_maf001_european 
-plink --allow-no-sex --bfile lactose_european.updated --r --ld-window-kb 999999999 --ld-window 9999999 --ld-window-r2 0 --maf 0.001 --out ld/LD_r_maf001_european 
+plink --allow-no-sex --bfile lactose_european.updated --r2 --ld-window-kb 999999999 --ld-window 9999999 --ld-window-r2 0 --maf 0.001 --out ld/LD_r2_european_maf001 
+plink --allow-no-sex --bfile lactose_european.updated --r --ld-window-kb 999999999 --ld-window 9999999 --ld-window-r2 0 --maf 0.001 --out ld/LD_r_european_maf001
 
 ```
