@@ -1,31 +1,29 @@
-# Lactase_Persistence
+# Lactase Persistence in the UAE
 
-# Subsetting and Merging 1000 Genomes and UAE Cohort VCFs for Admixture Analysis  
+This project investigates **Lactase Persistence in the UAE**, using genomic data to analyze population structure and variant distribution. This GitHub repository includes all scripts and commands used for the analysis.
 
-## Overview  
-This repository contains a workflow for subsetting and merging variant call format (VCF) files from the 1000 Genomes Project and the UAE Cohort. The resulting dataset is formatted for admixture analysis using **PLINK** and **admixture32**.
+## Repository Structure
+/ (root) │── README.md # Main documentation │── data_prep/ # Data preparation scripts │ ├── admixture_analysis.md # Initial admixture analysis steps │ ├── making_vcfs.md # Subsetting for lactose variants and VCF creation │── analysis/ # Plotting and tables scripts
 
-## Requirements  
-Ensure you have the following tools installed:  
-- **bcftools** (for VCF processing)  
-- **tabix** (for VCF indexing)  
-- **PLINK** (for genotype data conversion)  
-- **admixture32** (for admixture analysis)  
 
-## Input Files  
-- `1kGP.vcf.gz` – 1000 Genomes VCF file  
-- `UAE_cohort.vcf.gz` – UAE Cohort VCF file  
-- `popSNP_zero_based.bed` – BED file with population-specific SNPs (zero-based)  
+## 1. Data Preparation
 
-## Workflow  
-1. **Subset VCF files** using a set of population SNPs.  
-2. **Merge** the filtered 1000 Genomes and UAE Cohort VCFs.  
-3. **Filter for SNPs only** to exclude other variant types.  
-4. **Convert the merged VCF to PLINK format**.  
-5. **Run admixture analysis** using population labels.  
+### Admixture Analysis
+We began by performing **admixture analysis**, following the workflow detailed in **[data_prep/admixture_analysis.md](data_prep/admixture_analysis.md)**. This step identifies population structure and helps classify genomic components.
 
-## Usage  
-Run the workflow using the provided script:  
-```bash
-chmod +x admixture_code.sh
-./admixture_code.sh
+### Subsetting for Lactose Variants
+Next, we extracted **lactose persistence-related variants** and created separate **VCF files for each population component** (European, African, etc.). The details of this process can be found in **[data_prep/making_vcfs.md](data_prep/making_vcfs.md)**.
+
+## 2. Plot and Table Scripts
+
+Scripts for generating visualizations and summary tables are located in the **analysis/** directory. These include:
+- **Plots of allele frequencies** in different populations.
+- **Tables summarizing variant distributions** across groups.
+
+## Citation
+If using this workflow, please cite:  
+**Wohlers et al., 2020** – Population-specific variants from 12 studies.
+
+## License
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+
