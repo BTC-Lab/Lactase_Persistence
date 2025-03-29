@@ -3,7 +3,10 @@
 This project investigates **Lactase Persistence in the UAE**, using genomic data to analyze population structure and variant distribution. This GitHub repository includes all scripts and commands used for the analysis.
 
 ## Repository Structure
-/ (root) │── README.md # Main documentation │── data_prep/ # Data preparation scripts │ ├── admixture_analysis.md # Initial admixture analysis steps │ ├── making_vcfs.md # Subsetting for lactose variants and VCF creation │── analysis/ # Plotting and tables scripts
+/ ├── README.md # Main documentation ├── data_prep/ # Data preparation scripts │ ├── admixture_analysis.md # Initial admixture analysis steps │ ├── making_vcfs.md # Subsetting for lactose variants and VCF creation ├── analysis/ # Plotting and table scripts │ ├── plots_script.py # Script for generating plots │ ├── summary_tables.py # Script for generating summary tables
+
+Copy
+Edit
 
 
 ## 1. Data Preparation
