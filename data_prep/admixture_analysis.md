@@ -1,7 +1,7 @@
 # Subsetting and Merging 1000 Genomes and UAE Cohort VCFs for Admixture Analysis  
 
 ## Overview  
-This repository contains a workflow for subsetting and merging variant call format (VCF) files from the 1000 Genomes Project and the UAE Cohort. The resulting dataset is formatted for admixture analysis using **PLINK** and **admixture32**.
+This repository contains a workflow for identifying admixture data for the UAE cohort.
 
 ## Requirements  
 Ensure you have the following tools installed:  
@@ -16,11 +16,26 @@ Ensure you have the following tools installed:
 - `popSNP_zero_based.bed` – BED file with population-specific SNPs (zero-based)  
 
 ## Workflow  
-1. **Subset VCF files** using a set of population SNPs.  
-2. **Merge** the filtered 1000 Genomes and UAE Cohort VCFs.  
-3. **Filter for SNPs only** to exclude other variant types.  
-4. **Convert the merged VCF to PLINK format**.  
-5. **Run admixture analysis** using population labels.  
+1. **Subset VCF files** using a set of population SNPs.
+  ```bash
+test
+```
+3. **Merge** the filtered 1000 Genomes and UAE Cohort VCFs.  
+  ```bash
+test
+```
+4. **Filter for SNPs only** to exclude other variant types.  
+  ```bash
+test
+```
+5. **Convert the merged VCF to PLINK format**.  
+  ```bash
+test
+```
+6. **Run admixture analysis** using population labels.  
+  ```bash
+test
+```
 
 ## Usage  
 Run the workflow using the provided script:  
