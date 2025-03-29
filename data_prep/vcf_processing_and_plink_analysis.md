@@ -68,6 +68,8 @@ plink --allow-no-sex --bfile ../data/lactose.updated --r --ld-window-kb 99999999
 
 ### 6. **Repeat Steps 3-5 for Admixture Components**  
 #### subset the VCF for each component, and repeat steps 3-5 for subsetted VCF. Example shown below for European component.
+#### Note: bcftools automatically re-calculates the allele frequency (AF) after subsetting samples
+
 ```bash
 bcftools view -S european_samples.txt lactose.PGx_phased.vcf.gz  | bgzip > lactose.PGx_phased.european.vcf.gz
 bcftools index lactose.PGx_phased.european.vcf.gz
