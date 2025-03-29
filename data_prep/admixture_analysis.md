@@ -25,5 +25,5 @@ Ensure you have the following tools installed:
 ## Usage  
 Run the workflow using the provided script:  
 ```bash
-chmod +x subset_merge_admixture.sh
-./subset_merge_admixture.sh
+chmod +x merge_admixture.sh
+./merge_admixture.sh
