@@ -7,7 +7,7 @@ This project investigates **Lactase Persistence in the UAE**, using genomic data
 
 Copy
 Edit
-
+Markdown
 
 ## 1. Data Preparation
 
