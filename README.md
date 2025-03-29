@@ -1,8 +1,8 @@
 # Lactase Persistence in the UAE
 
-This project investigates **Lactase Persistence in the UAE**, using genomic data to analyze population structure and variant distribution. This GitHub repository includes all scripts and commands used for the analysis.
+This project investigates **Lactase Persistence in the UAE**, using genomic data to analyze population structure and variant distribution. This GitHub repository includes all scripts and commands used for the analysis and for generating visualizations and summary tables.
 
-## 1. Data Preparation and Analysis
+## Data Preparation and Analysis
 
 ### a. Admixture Analysis
 We began by performing **admixture analysis**, following the workflow detailed in **[data_prep/admixture_analysis.md](data_prep/admixture_analysis.md)**. This step identifies population structure and helps classify genomic components.
@@ -20,16 +20,8 @@ The details of this process can be found in **[data_prep/vcf_processing_and_plin
 ### c. Haploview Analysis
 The details of this process can be found in **[data_prep/haploview_analysis.md](data_prep/haploview_analysis.md)**.
 
-## 2. Plot and Table Scripts
-
-Scripts for generating visualizations and summary tables are located in the **analysis/** directory. These include:
-- **Plots of allele frequencies** in different populations.
-- **Tables summarizing variant distributions** across groups.
 
 ## Citation
 If using this workflow, please cite:  
-**Wohlers et al., 2020** – Population-specific variants from 12 studies.
-
-## License
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+**Marzouka et al., 2025** – TO BE UPDATED.
 
