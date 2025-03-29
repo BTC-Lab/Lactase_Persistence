@@ -18,8 +18,13 @@ We performed below analyses on the **VCF files** using **PLINK**, including:
 The details of this process can be found in **[data_prep/vcf_processing_and_plink_analysis.md](data_prep/vcf_processing_and_plink_analysis.md)**.
 
 ### c. Haploview Analysis
-The details of this process can be found in **[data_prep/haploview_analysis.md](data_prep/haploview_analysis.md)**.
+We used **Haploview** to visualize **linkage disequilibrium (LD) patterns** in the **LCT and MCM6 region**. This analysis helps identify **haplotype blocks** and detect potential recombination hotspots, providing insights into the genetic structure of lactase persistence-related variants. Detailed steps can be found in **[data_prep/haploview_analysis.md](data_prep/haploview_analysis.md)**.
 
+### d. Upset Plot Analysis
+To explore the **overlap of lactase persistence-related variants** across different population components, we generated **Upset plots**. These plots were created for:
+- **The entire VCF dataset**, showing the presence of LP variants across all samples.
+- **VCFs subsetted by admixture components** (European, African, South Asian, East Asian, American) to compare variant distribution across populations.
+The details of this process can be found in **[data_prep/upset_plot.md](data_prep/upset_plot.md)**.
 
 ## Citation
 If using this workflow, please cite:  
