@@ -1,7 +1,7 @@
 ## Subsetting and Merging 1000 Genomes and UAE Cohort VCFs for Admixture Analysis  
 
 ### Overview  
-This repository contains a workflow for identifying admixture data for the UAE cohort.
+This page contains a workflow for identifying admixture data for the UAE cohort.
 
 ### Requirements  
 Ensure you have the following tools installed:  
