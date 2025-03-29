@@ -59,9 +59,3 @@ admixture32 --seed=16341 --supervised admixture_input.bed 5
 
 # End of script
 ```
-
-## Usage  
-Run the workflow using the provided script:  
-```bash
-chmod +x merge_admixture.sh
-./merge_admixture.sh
