@@ -136,5 +136,5 @@ for c in components:
 
 **Example for African component**
 ```bash
-time java -jar /opt/conda/envs/haploview/share/haploview-4.2-1/Haploview.jar -nogui -memory 20000 -pedfile selected_haploview_African_top20.chr-2.ped -info selected_haploview_African_top20.chr-2.info -skipcheck -blockoutput -svg
+time java -jar haploview-4.2-1/Haploview.jar -nogui -memory 20000 -pedfile selected_haploview_African_top20.chr-2.ped -info selected_haploview_African_top20.chr-2.info -skipcheck -blockoutput -svg
 ```
