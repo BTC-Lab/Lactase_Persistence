@@ -6,9 +6,9 @@ This page contains scripts for extracting, normalizing, phasing, and analyzing g
 
 ## Prerequisites  
 Ensure you have the following tools installed:  
-- [bcftools](http://www.htslib.org/)  
-- [Beagle](https://faculty.washington.edu/browning/beagle/b5_4.html)  
-- [PLINK](https://www.cog-genomics.org/plink/)  
+- bcftools
+- Beagle
+- PLINK
 - `bgzip`, `awk`, and `java`  
 
 ## Workflow  
