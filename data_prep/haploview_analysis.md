@@ -6,6 +6,7 @@ This document outlines the steps for processing Linkage Disequilibrium (LD) anal
 ## Prerequisites  
 - PLINK
 - Haploview
+- Python (optional)
 
 ## Workflow  
 
