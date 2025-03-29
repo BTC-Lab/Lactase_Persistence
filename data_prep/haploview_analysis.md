@@ -77,6 +77,17 @@ for c in components:
     print(f"bgzip selected_haploview_{c}_top20.vcf")
     print("rm -f tmp*")
 ```
+**Example for African component**
+```bash
+bcftools view -r chr2:135851073 -i 'REF="G" && ALT="C"' lactose_African.biallelic.vcf.gz > tmp.0.vcf
+bcftools view -r chr2:135851074 -i 'REF="G" && ALT="A"' lactose_African.biallelic.vcf.gz > tmp.1.vcf
+---
+---
+bcftools view -r chr2:135832757 lactose_African.biallelic.vcf.gz > tmp.20.vcf
+bcftools concat -o selected_haploview_African_top20.vcf tmp.*
+bgzip selected_haploview_African_top20.vcf
+rm -f tmp*
+```
 
 ## Step 5: Convert VCF to PLINK Format
 ```python
@@ -88,7 +99,7 @@ for c in components:
     print(f"awk \'{{ if ($1 == \".\") $1 = \"pos\" $2; print }}\' selected_haploview_{c}_top20.chr-2.original.info > selected_haploview_{c}_top20.chr-2.info")
     # print(f"")
 ```
-**Example for African component
+**Example for African component**
 ```bash
 plink --vcf selected_haploview_African_top20.vcf.gz --recode --out selected_haploview_African_top20
 plink --vcf selected_haploview_African_top20.vcf.gz --make-bed --out selected_haploview_African_top20
@@ -108,7 +119,7 @@ for c in components:
     print(f"mv selected_haploview_{c}_top20.chr-2.info selected_haploview_{c}_top20.chr-2.info.tmp")
     print(f"cat selected_haploview_{c}_top20.chr-2.info.tmp | awk \'{{if ($1 ~ /^LCT/) $3=\"CODING_SNP\"; print}}\' > selected_haploview_{c}_top20.chr-2.info")
 ```
-**Example for African component
+**Example for African component**
 ```bash
 mv selected_haploview_African_top20.chr-2.info selected_haploview_African_top20.chr-2.info.tmp
 cat selected_haploview_African_top20.chr-2.info.tmp | sed 's/pos135851073/LCT-13907C>G/g' | sed 's/pos135851074/LCT-13908G>A/g' | sed 's/pos135851076/LCT-13910C>T/g' | sed 's/pos135851079/LCT-13913A>G/g' | sed 's/pos135851080/LCT-13914G>A/g' | sed 's/pos135851081/LCT-13915T>G/g' | sed 's/pos135851175/LCT-14009T>G/g' | sed 's/pos135851176/LCT-14010G>C/g' | sed 's/pos135859184/LCT-22018G>A/g' | sed 's/pos135840873/LCT-3712T>C/g' > selected_haploview_African_top20.chr-2.info
@@ -123,7 +134,7 @@ for c in components:
     print(f"time java -jar haploview-4.2-1/Haploview.jar -nogui -memory 20000 -pedfile selected_haploview_{c}_top20.chr-2.ped -info selected_haploview_{c}_top20.chr-2.info -skipcheck -blockoutput -svg")    
 ```
 
-**Example for African component
+**Example for African component**
 ```bash
 time java -jar /opt/conda/envs/haploview/share/haploview-4.2-1/Haploview.jar -nogui -memory 20000 -pedfile selected_haploview_African_top20.chr-2.ped -info selected_haploview_African_top20.chr-2.info -skipcheck -blockoutput -svg
 ```
