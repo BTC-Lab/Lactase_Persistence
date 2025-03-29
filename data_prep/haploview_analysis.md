@@ -10,11 +10,11 @@ This document outlines the steps for processing Linkage Disequilibrium (LD) anal
 ## Workflow  
 
 ## Step 1: Convert LD Files to CSV Format
-```bash
-components=("African" "American" "East_Asian" "European" "South_Asian")
-for c in "${components[@]}"; do
-    awk '{$1=$1; gsub(/ +/, ",")}1' LD_r2_${c}_maf001.ld > LD_r2_${c}_maf001.csv
-done
+```python
+import pandas as pd
+components = ['African','American','East_Asian','European','South_Asian']
+for c in components:
+    print(f"awk \'{{$1=$1; gsub(/ +/, \",\")}}1\' LD_r2_{c}_maf001.ld > LD_r2_{c}_maf001.csv")
 ```
 Alternatively, manually run:
 ```bash
