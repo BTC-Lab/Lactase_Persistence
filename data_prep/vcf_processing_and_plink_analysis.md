@@ -21,10 +21,52 @@ bcftools norm --force --multiallelics +any -c ws -f References/hg38.fa lactose.v
 bcftools +missing2ref lactose.norm.vcf.gz -- -p | bcftools +fixploidy - -- -f 2 | bgzip > lactose.norm.fixed.vcf.gz  
 bcftools index lactose.norm.fixed.vcf.gz  
 ```
-######Purpose:
+**Purpose:**
+- Compress and index the VCF file  
+- Normalize multi-allelic variants  
+- Convert missing genotypes to reference  
+- Fix ploidy issues  
 
-*Compress and index the VCF file
-*Normalize multi-allelic variants
-*Convert missing genotypes to reference
-*Fix ploidy issues
+### 2. **Genotype Phasing with Beagle**  
+```bash
+java -Xmx500g -jar beagle.jar gt=lactose.norm.fixed.vcf.gz out=lactose.PGx_phased  
+bcftools index lactose.PGx_phased.vcf.gz  
+```
 
+Purpose:
+Phase the genotypes for downstream analysis
+
+3. PLINK File Conversion & Preprocessing
+bash
+Copy
+Edit
+plink --allow-no-sex --make-bed --out lactose --vcf lactose.PGx_phased.vcf.gz  
+mv lactose.bim lactose.original.bim  
+awk '{ if ($2 == ".") $2 = "pos" $4; print }' lactose.original.bim > lactose.bim  
+plink --allow-no-sex --bfile lactose --update-sex sex.txt --make-bed --out lactose.updated  
+Purpose:
+Convert phased VCF to PLINK format
+
+Assign position-based SNP IDs
+
+Update sample sex information
+
+4. Statistical Analysis
+bash
+Copy
+Edit
+plink --allow-no-sex --bfile ../data/lactose.updated --freq --out stats/freq_stat --within ../data/pop.phe  
+plink --allow-no-sex --bfile ../data/lactose.updated --freq --out stats/freq_stat  
+Purpose:
+Compute allele frequencies overall and within population groups
+
+5. Linkage Disequilibrium (LD) Analysis
+bash
+Copy
+Edit
+plink --allow-no-sex --bfile ../data/lactose.updated --r2 --ld-window-kb 999999999 --ld-window 9999999 --ld-window-r2 0 --maf 0.001 --out ld/LD_r2_maf001  
+plink --allow-no-sex --bfile ../data/lactose.updated --r --ld-window-kb 999999999 --ld-window 9999999 --ld-window-r2 0 --maf 0.001 --out ld/LD_r_maf001  
+Purpose:
+Calculate pairwise LD (r²) for SNPs with minor allele frequency (MAF) ≥ 0.001
+
+Calculate pairwise LD (r) for SNPs with MAF ≥ 0.001
