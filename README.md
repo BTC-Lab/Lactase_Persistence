@@ -17,6 +17,8 @@ We performed below analyses on the **VCF files** using **PLINK**, including:
 
 The details of this process can be found in **[data_prep/vcf_processing_and_plink_analysis.md](data_prep/vcf_processing_and_plink_analysis.md)**.
 
+### c. Haploview Analysis
+The details of this process can be found in **[data_prep/haploview_analysis.md](data_prep/haploview_analysis.md)**.
 
 ## 2. Plot and Table Scripts
 
