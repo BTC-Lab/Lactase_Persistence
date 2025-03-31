@@ -44,7 +44,7 @@ df.to_csv("HET_HOM/matrix_upset_all.csv", index=False)
 We then transformed the data and counted occurrences of each unique pattern:
 
 ```python
-df_all = pd.read_csv("HET_HOM/matrix_upset_all.csv")
+df_all = pd.read_csv("matrix_upset_all.csv")
 df_all.index = df_all['variant']
 df_all = df_all.drop(columns=['0', '1', '3', '4', 'variant'])
 
