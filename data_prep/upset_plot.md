@@ -28,7 +28,7 @@ We processed the VCF to find unique GT patterns across the cohort.
 ```python
 import pandas as pd
 
-df = pd.read_csv("HET_HOM/LP_vcf.vcf", comment='#', sep='\t', header=None)
+df = pd.read_csv("LP_vcf.vcf", comment='#', sep='\t', header=None)
 df = df.drop_duplicates().reset_index()
 
 # Convert genotypes to binary representation
