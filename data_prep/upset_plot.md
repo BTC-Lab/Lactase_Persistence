@@ -75,7 +75,7 @@ We applied the same process for each ancestry component:
 components = ['African', 'American', 'East_Asian', 'European', 'South_Asian']
 
 for comp in components:
-    df = pd.read_csv(f"HET_HOM/LP_vcf_{comp}.vcf", comment='#', sep='\t', header=None)
+    df = pd.read_csv(f"LP_vcf_{comp}.vcf", comment='#', sep='\t', header=None)
     df = df.drop_duplicates().reset_index()
     df = df.replace({'0|0': 0, '0|1': 1, '1|1': 1, '1|0': 1})
     df = df.drop(axis=1, columns=['index', 2, 5, 6, 7, 8])
