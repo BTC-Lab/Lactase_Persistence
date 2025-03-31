@@ -25,6 +25,9 @@ To explore the **overlap of lactase persistence-related variants** across differ
 - **The entire VCF dataset**, showing the presence of LP variants across all samples.
 - **VCFs subsetted by admixture components** (European, African, South Asian, East Asian, American) to compare variant distribution across populations.
 The details of this process can be found in **[data_prep/upset_plot.md](data_prep/upset_plot.md)**.
+- **Combination Percentages for LP Variants**:
+In addition to the Upset plot analysis, we calculated the **combination percentages of all lactose-related variants** against each **lactase persistence (LP) variant**. This step helps quantify how frequently specific LP variants co-occur with other genetic variants in the dataset, providing deeper insights into **genetic patterns related to lactase persistence**.
+The workflow for calculating these percentages is documented in **[data_prep/combination_percentages.md](data_prep/combination_percentages.md)**.
 
 ## Citation
 If using this workflow, please cite:  
