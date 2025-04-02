@@ -32,7 +32,7 @@ for(type in 1:7){
                       main="Homozygosity levels around LCT gene in the UAE Cohort (n=43608)")
   
   # Plot genes
-  tkpPlotGenes(kp, genes.data, gene.name.position = "top", r0 = 0.5, r1 = 0.8, mark.height = 0.5)
+  kpPlotGenes(kp, genes.data, gene.name.position = "top", r0 = 0.5, r1 = 0.8, mark.height = 0.5)
   
   # Plot ROH rectangles and labels
   for (i in 1:nrow(df)) {
