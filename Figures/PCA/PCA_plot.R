@@ -120,5 +120,5 @@ p3 <- p3 + theme(plot.margin = margin(5, 5, 5, 5))
 combined_plot <- grid.arrange(p1, p2, p3, ncol = 3, widths = c(1, 1, 1.3))
 
 # Save the plots
-ggsave("PCA_plots_combined_improved.pdf", plot = combined_plot, width = 18, height = 6, device = "pdf")
-ggsave("PCA_plots_combined_improved.png", plot = combined_plot, width = 18, height = 6, device = "png", dpi = 800)
+ggsave("PCA_plots.pdf", plot = combined_plot, width = 18, height = 6, device = "pdf")
+ggsave("PCA_plots.png", plot = combined_plot, width = 18, height = 6, device = "png", dpi = 800)
