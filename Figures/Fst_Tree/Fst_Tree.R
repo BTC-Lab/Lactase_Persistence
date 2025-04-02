@@ -89,8 +89,8 @@ p
 # Adjust layout and save plot
 p <- p + theme(plot.margin = margin(10, 10, 10, 10))
 
-ggsave("fst_tree_plot_final.pdf", p, width = 16, height = 12)
-ggsave("fst_tree_plot_final.png", p, width = 16, height = 12)
+ggsave("fst_tree.pdf", p, width = 16, height = 12)
+ggsave("fst_tree.png", p, width = 16, height = 12)
 
 print(p)
 print(c("fst_tree_plot_final.pdf", "fst_tree_plot_final.png"))
