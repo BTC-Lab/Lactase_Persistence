@@ -34,6 +34,9 @@ The details of the above two processes can be found in **[data_prep/upset_plot.m
 In addition to the Upset plot analysis, we calculated the **combination percentages of all lactose-related variants** against each **lactase persistence (LP) variant**. This step helps quantify how frequently specific LP variants co-occur with other genetic variants in the dataset, providing deeper insights into **genetic patterns related to lactase persistence**.
 The workflow for calculating these percentages is documented in **[data_prep/combination_percentages.md](data_prep/combination_percentages.md)**.
 
+### e. Figures
+Codes used to generate figures in the manuscript are available in **[Figure/](Figure/)**.
+
 ## Citation
 If using this workflow, please cite:  
 **Marzouka et al., 2025** – TO BE UPDATED.
