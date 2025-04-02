@@ -9,7 +9,7 @@ library(gridExtra)
 rm(list = ls())
 
 # Load the data
-data <- read.csv("glad_genotypes_old_world_november_2020rev1_to_use_for_clustering.csv", check.names = FALSE)
+data <- read.csv("data.csv", check.names = FALSE)
 
 # Define variant columns
 variant_columns <- c("-14010 G>C", "-14009 T>G", "-13915 T>G", "-13910 C>T", "-13907 C>G")
