@@ -7,9 +7,10 @@ This project investigates **Lactase Persistence in the UAE**, using genomic data
 ### a. Admixture Analysis
 We began by performing **admixture analysis**, following the workflow detailed in **[data_prep/admixture_analysis.md](data_prep/admixture_analysis.md)**. This step identifies population structure and helps classify genomic components.
 
-### b. Lactose Intolerance Variant Analysis
+### b. Lactose Persistence Variant Analysis
 #### VCF processing
-Next, we extracted **lactose persistence-related variants** by extracting, normalizing, and phasing the variants in the LCT gene, MCM6 gene, and all variants between them. We also created separate **VCF files for each population component** (European, African, South Asian, East Asian, American) using the admixture analysis from step a. 
+Next, we extracted **all variants**, including those related to **lactose persistence**, by normalizing and phasing variants within the _LCT_ and _MCM6_ genes, as well as those in the region between them. Additionally, we generated separate VCF files for each **population component (European (C1), South Asian (C2), South American (C3), African (C4), and East Asian (C5))** based on the admixture analysis from step a.
+
 #### PLINK Analysis
 We performed below analyses on the **VCF files** using **PLINK**, including:
 - **Basic summary statistics** (allele frequencies, missingness, Hardy-Weinberg equilibrium).
@@ -23,7 +24,7 @@ We used **Haploview** to visualize **linkage disequilibrium (LD) patterns** in t
 ### d. Upset Plot Analysis
 To explore the **overlap of lactase persistence-related variants** across different population components, we generated **Upset plots**. These plots were created for:
 - **The entire VCF dataset**, showing the presence of LP variants across all samples.
-- **VCFs subsetted by admixture components** (European, African, South Asian, East Asian, American) to compare variant distribution across populations.
+- **VCFs subsetted by admixture components** (European (C1), South Asian (C2), South American (C3), African (C4), and East Asian (C5)) to compare variant distribution across populations.
 
 The details of the above two processes can be found in **[data_prep/upset_plot.md](data_prep/upset_plot.md)**.
 - **Combination Percentages for LP Variants**:
