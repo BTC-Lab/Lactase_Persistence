@@ -35,7 +35,7 @@ In addition to the Upset plot analysis, we calculated the **combination percenta
 The workflow for calculating these percentages is documented in **[data_prep/combination_percentages.md](data_prep/combination_percentages.md)**.
 
 ### e. Figures
-Codes used to generate figures in the manuscript are available in **[Figure/](Figure/)**.
+The codes used to generate the figures in the manuscript can be found in the **[Figures/](Figures/)** directory.
 
 ## Citation
 If using this workflow, please cite:  
