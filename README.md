@@ -7,7 +7,7 @@ This project investigates **Lactase Persistence in the UAE**, using genomic data
 ### a. Admixture Analysis
 We began by performing **admixture analysis**, following the workflow detailed in **[data_prep/admixture_analysis.md](data_prep/admixture_analysis.md)**. This step identifies population structure and helps classify genomic components.
 
-### b. Lactose Persistence Variant Analysis
+### b. Variant Analysis
 #### VCF processing
 Next, we extracted **all variants**, including those related to **lactose persistence**, by normalizing and phasing variants within the _LCT_ and _MCM6_ genes, as well as those in the region between them. Additionally, we generated separate VCF files for each **population component (European (C1), South Asian (C2), South American (C3), African (C4), and East Asian (C5))** based on the admixture analysis from step a.
 
@@ -17,6 +17,9 @@ We performed below analyses on the **VCF files** using **PLINK**, including:
 - **Linkage Disequilibrium (LD) analysis** to examine variant correlations.
 
 The details of this process can be found in **[data_prep/vcf_processing_and_plink_analysis.md](data_prep/vcf_processing_and_plink_analysis.md)**.
+
+#### Variant annotation using VEP tool
+Variants were annotated using VEP tool v113 by performming this code **[data_prep/VEP_command.sh](data_prep/VEP_command.sh)**.
 
 ### c. Haploview Analysis
 We used **Haploview** to visualize **linkage disequilibrium (LD) patterns** in the **LCT and MCM6 region**. This analysis helps identify **haplotype blocks** and detect potential recombination hotspots, providing insights into the genetic structure of lactase persistence-related variants. Detailed steps can be found in **[data_prep/haploview_analysis.md](data_prep/haploview_analysis.md)**.
