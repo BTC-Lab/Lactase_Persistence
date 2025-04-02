@@ -9,7 +9,8 @@ library(dplyr)
 rm(list=ls())
 
 # Read the data
-data <- read.csv("data_component.csv", check.names = FALSE)
+# This file contains allele frequency (AF) data for 5 lactase persistence (LP) SNPs, as presented in the supplementary tables for the UAE and its population components, along with over 100 other global populations.
+data <- read.csv("data.csv", check.names = FALSE) 
 
 # Extract the SNP data (the 5 SNPs columns)
 snp_data <- data[, c("-14010G>C", "-14009T>G", "-13915T>G", "-13910C>T", "-13907C>G")]
