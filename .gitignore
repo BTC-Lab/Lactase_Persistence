@@ -1,0 +1,5 @@
+# inputs are downloaded by the user (see data/README.md)
+data/*.xlsx
+# generated
+outputs/
+__pycache__/

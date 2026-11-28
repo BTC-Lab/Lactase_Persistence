@@ -1,43 +1,81 @@
-# Lactase Persistence in the UAE
+# Lactase-persistence variants in 43,608 Emirati genomes: analyses of summary statistics
 
-This project investigates **Lactase Persistence in the UAE**, using genomic data to analyze population structure and variant distribution. This GitHub repository includes all scripts and commands used for the analysis and for generating visualizations and summary tables.
+Code to reproduce the figures and the derived tables of
 
-## Data Preparation and Analysis
+> Allele-frequency landscape of lactase-persistence-associated *LCT*/*MCM6* variants in 43,608 Emirati genomes. *iScience* (2026).
 
-### a. Admixture Analysis
-We began by performing **admixture analysis**, following the workflow detailed in **[data_prep/admixture_analysis.md](data_prep/admixture_analysis.md)**. This step identifies population structure and helps classify genomic components.
+Everything here runs on published, aggregate tables only: the Supplemental Tables of the paper and one
+Supplementary Table of Mousa et al. (2025). No individual-level genotypes are needed.
 
-### b. Variant Analysis
-#### VCF processing
-Next, we extracted **all variants**, including those related to **lactose persistence**, by normalizing and phasing variants within the _LCT_ and _MCM6_ genes, as well as those in the region between them. Additionally, we generated separate VCF files for each **population component (European (C1), South Asian (C2), South American (C3), African (C4), and East Asian (C5))** based on the admixture analysis from step a.
+## Quick start
 
-#### PLINK Analysis
-We performed below analyses on the **VCF files** using **PLINK**, including:
-- **Basic summary statistics** (allele frequencies, missingness, Hardy-Weinberg equilibrium).
-- **Linkage Disequilibrium (LD) analysis** to examine variant correlations.
+```bash
+pip install -r requirements.txt
+# put the input files in data/ (see data/README.md)
+bash run_all.sh          # or: PYTHON=python bash run_all.sh
+```
 
-The details of this process can be found in **[data_prep/vcf_processing_and_plink_analysis.md](data_prep/vcf_processing_and_plink_analysis.md)**.
+`run_all.sh` runs the three scripts in order (about 3-4 minutes on a laptop; Figure 4A, which draws one bar per
+participant, takes most of this time):
 
-#### Variant annotation using VEP tool
-Variants were annotated using VEP tool v113 by performming this code **[data_prep/VEP_command.sh](data_prep/VEP_command.sh)**.
+| Script | What it does | Output |
+|---|---|---|
+| `scripts/01_derived_tables.py` | Recomputes Tables 1-3 and every derived column of Tables S3, S5, S9, S10, S11, S13, S14 and S16 | `outputs/tables/*.csv` |
+| `scripts/02_figures.py` | Draws Figures 1, 2, 4, 5 and S1, S3, S4 (PNG and PDF) | `outputs/figures/` |
+| `scripts/03_check.py` | Compares every recomputed column with the published Supplemental Tables | `outputs/check_report.txt` |
 
-### c. Haploview Analysis
-We used **Haploview** to visualize **linkage disequilibrium (LD) patterns** in the **LCT and MCM6 region**. This analysis helps identify **haplotype blocks** and detect potential recombination hotspots, providing insights into the genetic structure of lactase persistence-related variants. Detailed steps can be found in **[data_prep/haploview_analysis.md](data_prep/haploview_analysis.md)**.
+Single figures can be drawn with, for example, `python3 scripts/02_figures.py 4 S3`. On Windows, run the three scripts with `python` in order, or run `run_all.sh` from Git Bash or WSL.
 
-### d. Upset Plot Analysis
-To explore the **overlap of lactase persistence-related variants** across different population components, we generated **Upset plots**. These plots were created for:
-- **The entire VCF dataset**, showing the presence of LP variants across all samples.
-- **VCFs subsetted by admixture components** (European (C1), South Asian (C2), South American (C3), African (C4), and East Asian (C5)) to compare variant distribution across populations.
+## What is computed from what
 
-The details of the above two processes can be found in **[data_prep/upset_plot.md](data_prep/upset_plot.md)**.
-- **Combination Percentages for LP Variants**:
-In addition to the Upset plot analysis, we calculated the **combination percentages of all lactose-related variants** against each **lactase persistence (LP) variant**. This step helps quantify how frequently specific LP variants co-occur with other genetic variants in the dataset, providing deeper insights into **genetic patterns related to lactase persistence**.
-The workflow for calculating these percentages is documented in **[data_prep/combination_percentages.md](data_prep/combination_percentages.md)**.
+| Output | Inputs | Method |
+|---|---|---|
+| Table 1, Table S3 | Table S3 genotype counts | AF = (Het + 2 Hom)/87,216; 95% Wilson CI; HWE expectation, F = 1 - Hobs/Hexp, χ² test (1 df); CI with variance inflated by (1 + F) + 4Σφ/N, using the KING pairs reported by Mousa et al. (333 duplicate/MZ, φ = 0.5; 5,607 parent-offspring and 13,113 full-sibling pairs, φ = 0.25) |
+| Table 2 | Tables S3, S7, S8 | r² from S7 (computed with PLINK v1.9 as the genotype correlation; see Methods); D′ values were computed with Haploview from individual-level genotypes (see Methods) and are not recomputed here; haplotype frequency bounds from allele counts (S3) and co-carriage fractions (S8), since phase is unavailable |
+| Table 3, Table S9 | Table S9 allele counts per component, Table S6 | Component AFs with Wilson CIs; F_ST among components (size-weighted variance / p̄(1 - p̄)); F_within = (F_IT - F_ST)/(1 - F_ST); within-component F from non-carrier proportions (S6) for AF > 1% |
+| Table S5 | Tables S6, S9 | Carriers of each allele set per component; observed co-carriers of -13915G and -13910T vs two expectations: independence (a·b/N) and never on the same haplotype (2N·pG·pT) |
+| Table S10 | Table S10 counts of individuals with ROH | Percentages, Wilson CIs, two-proportion z-test |
+| Table S11 | Mousa et al. Supplementary Table 10; Table S9 | Summary of per-participant ADMIXTURE proportions by largest component; bounded least-squares deconvolution of component AFs (weights √n; 1,000 binomial bootstrap replicates, seed 1) |
+| Table S13 | Table S13 AFs and chromosome numbers; Table S3 | Wilson CIs; Fisher's exact test against the UAE allele counts |
+| Table S14 | Tables S8, S14 (allele counts) | Carrier numbers from the co-detection fractions (smallest integer denominator), confirmed as the only value compatible with the allele count (carriers ≤ AC ≤ 2 × carriers); AF, heterozygous and homozygous counts |
+| Table S16 | Table S16 positions | Distance from chr2:135,837,166 compared with the legacy name |
+| Figure 1 | Table S3, `data/ensembl_exons_GRCh38.json` | Locus map with the nine reported LP positions |
+| Figure 2 | Tables S5, S6, S9 | Carriers, number of alleles per person, allele combinations, co-carriage |
+| Figure 4 | Mousa et al. Supplementary Table 10; Tables S9, S11 | Ancestry proportions, AF by component, deconvolution |
+| Figure 5 | Tables S3, S9, S13 | Regional comparison of -13915G and -13910T |
+| Figure S1 | Table S10, exon coordinates | ROH by 10-kb window, UAE vs 1000 Genomes |
+| Figure S3 | Table S6 | Allele combinations by component |
+| Figure S4 | Table S16; GRCh38 reference sequence chr2:135,840,863-135,840,885 (written in the script) | Legacy name vs GRCh38 position of rs55660827 |
 
-### e. Figures
-The codes used to generate the figures in the manuscript can be found in the **[Figures/](Figures/)** directory.
+Figure 3 and Figure S2 are Haploview LD plots made from individual-level genotypes inside the Emirati Genome
+Program environment; they cannot be redrawn from summary tables and are not produced here. Table 4 lists
+variants with their automated GeneBe classification (Table S15) and is not a computed table.
+
+## Checking the results
+
+`scripts/03_check.py` compares 94 recomputed columns with the published Supplemental Tables and exits with a
+non-zero code if any differ beyond rounding. Expected output ends with:
+
+```
+94 of 94 column checks passed.
+```
+
+Values in Table S9 (weighted mean AF, F_ST and the F values) differ from the published ones by up to
+1.5 × 10⁻⁴, and the relatedness-adjusted CIs in Table S3 by less than 10⁻⁶, because the published values were
+computed from frequencies rounded to five decimals; all other columns agree to floating-point precision.
+
+## Repository layout
+
+```
+data/       inputs (see data/README.md); only the exon coordinates are bundled
+src/        lp_common.py: constants, loaders, Wilson interval
+scripts/    01_derived_tables.py, 02_figures.py, 03_check.py
+outputs/    created by the scripts (tables, figures, cache, check report)
+```
+
+Tested with Python 3.10 and 3.13 (pandas 2.2-3.0, NumPy 2.2-2.5, SciPy 1.15-1.18, Matplotlib 3.10-3.11,
+openpyxl 3.1); older versions allowed by requirements.txt have not been tested.
 
 ## Citation
-If using this workflow, please cite:  
-**Marzouka et al., 2025** – TO BE UPDATED.
 
+If you use this code, please cite the paper above and Mousa et al. (2025) for the ancestry and relatedness data.
