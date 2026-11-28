@@ -81,7 +81,7 @@ def figure1():
     C = {"func": "#1f77b4", "comp": "#2ca02c", "link": "#ff7f0e", "none": "#7f7f7f"}
     for i, (k, t) in enumerate([("func", "Functionally supported enhancer allele"),
                                 ("comp", "Partner of LCT-13915 T>G in the Arabian compound allele (MCM6 exon 17)"),
-                                ("link", "Marker linked to LCT-13910 C>T (no independent function)"),
+                                ("link", "Marker linked to LCT-13910 C>T (no established independent function)"),
                                 ("none", "Reported, no established association")]):
         y = 4.85 - 0.45 * i
         ax.plot([135785000, 135787500], [y, y], color=C[k], lw=3)

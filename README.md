@@ -51,6 +51,12 @@ Figure 3 and Figure S2 are Haploview LD plots made from individual-level genotyp
 Program environment; they cannot be redrawn from summary tables and are not produced here. Table 4 lists
 variants with their automated GeneBe classification (Table S15) and is not a computed table.
 
+## Preprocessing
+
+The steps used to produce the summary tables from the individual-level genotypes (region extraction,
+normalization, phasing, annotation, LD, ancestry and allele combinations) are documented in `preprocessing/`.
+They ran inside the Emirati Genome Program environment and cannot be run from this repository.
+
 ## Checking the results
 
 `scripts/03_check.py` compares 94 recomputed columns with the published Supplemental Tables and exits with a
@@ -66,6 +72,7 @@ non-zero code if any differ beyond rounding. Expected output ends with:
 data/       inputs (see data/README.md); only the exon coordinates are bundled
 src/        lp_common.py: constants, loaders, Wilson interval
 scripts/    01_derived_tables.py, 02_figures.py, 03_check.py
+preprocessing/  processing steps run on individual-level data in the EGP environment (documentation only, not run here)
 outputs/    created by the scripts (tables, figures, cache, check report)
 ```
 
