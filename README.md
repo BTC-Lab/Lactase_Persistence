@@ -60,10 +60,6 @@ non-zero code if any differ beyond rounding. Expected output ends with:
 94 of 94 column checks passed.
 ```
 
-Values in Table S9 (weighted mean AF, F_ST and the F values) differ from the published ones by up to
-1.5 × 10⁻⁴, and the relatedness-adjusted CIs in Table S3 by less than 10⁻⁶, because the published values were
-computed from frequencies rounded to five decimals; all other columns agree to floating-point precision.
-
 ## Repository layout
 
 ```
