@@ -4,10 +4,10 @@ Code to reproduce the figures and the derived tables of
 
 > Allele-frequency landscape of lactase-persistence-associated *LCT*/*MCM6* variants in 43,608 Emirati genomes. *iScience* (2026).
 
-Everything here runs on published, aggregate tables only: the Supplemental Tables of the paper and one
-Supplementary Table of Mousa et al. (2025). No individual-level genotypes are needed.
-
 ## Quick start
+
+Everything here runs on published, aggregate tables: the Supplemental Tables of the paper and one
+Supplementary Table of Mousa et al. (2025).
 
 ```bash
 pip install -r requirements.txt
