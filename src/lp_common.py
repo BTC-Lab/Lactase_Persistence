@@ -3,8 +3,9 @@
 All inputs are published aggregate tables:
   data/Supplemental_Tables_S1-S16.xlsx  Supplemental Tables S1-S16 of this paper
   data/Mousa2025_SupplementaryTables.xlsx  Supplementary Tables of Mousa et al. (2025);
-      only Supplementary Table 10 (ADMIXTURE proportions) is used, for Figure 4A and Table S11
+      only Supplementary Table 10 (ADMIXTURE proportions) is used, for Figure 4A, Table S11 and the graphical abstract
   data/ensembl_exons_GRCh38.json  exon coordinates of the canonical LCT and MCM6 transcripts
+  data/naturalearth_region.json  country outlines for the graphical abstract (Natural Earth, public domain)
 """
 import ast
 import json

@@ -15,7 +15,7 @@ pip install -r requirements.txt
 bash run_all.sh          # or: PYTHON=python bash run_all.sh
 ```
 
-`run_all.sh` runs the three scripts in order (about 3-4 minutes on a laptop; Figure 4A, which draws one bar per
+`run_all.sh` runs the four scripts in order (about 3-4 minutes on a laptop; Figure 4A, which draws one bar per
 participant, takes most of this time):
 
 | Script | What it does | Output |
@@ -23,8 +23,9 @@ participant, takes most of this time):
 | `scripts/01_derived_tables.py` | Recomputes Tables 1-3 and every derived column of Tables S3, S5, S9, S10, S11, S13, S14 and S16 | `outputs/tables/*.csv` |
 | `scripts/02_figures.py` | Draws Figures 1, 2, 4, 5 and S1, S3, S4 (PNG and PDF) | `outputs/figures/` |
 | `scripts/03_check.py` | Compares every recomputed column with the published Supplemental Tables | `outputs/check_report.txt` |
+| `scripts/04_graphical_abstract.py` | Draws the graphical abstract (PNG, PDF and 300-dpi TIFF) | `outputs/figures/Graphical_abstract.*` |
 
-Single figures can be drawn with, for example, `python3 scripts/02_figures.py 4 S3`. On Windows, run the three scripts with `python` in order, or run `run_all.sh` from Git Bash or WSL.
+Single figures can be drawn with, for example, `python3 scripts/02_figures.py 4 S3`. On Windows, run the four scripts with `python` in order, or run `run_all.sh` from Git Bash or WSL.
 
 ## What is computed from what
 
@@ -46,6 +47,7 @@ Single figures can be drawn with, for example, `python3 scripts/02_figures.py 4 
 | Figure S1 | Table S10, exon coordinates | ROH by 10-kb window, UAE vs 1000 Genomes |
 | Figure S3 | Table S6 | Allele combinations by component |
 | Figure S4 | Table S16; GRCh38 reference sequence chr2:135,840,863-135,840,885 (written in the script) | Legacy name vs GRCh38 position of rs55660827 |
+| Graphical abstract | Tables S3, S6, S9, S13; Mousa et al. Supplementary Table 10; `data/naturalearth_region.json` | AFs of -13915G and -13910T, carriers of ≥1 functional allele, ancestry strip and AF in the two largest groups, -13915G in the region (ranges where a country has several samples; Levant = Palestine, Syria, Lebanon) |
 
 Figure 3 and Figure S2 are Haploview LD plots made from individual-level genotypes inside the Emirati Genome
 Program environment; they cannot be redrawn from summary tables and are not produced here. Table 4 lists
@@ -69,9 +71,9 @@ non-zero code if any differ beyond rounding. Expected output ends with:
 ## Repository layout
 
 ```
-data/       inputs (see data/README.md); only the exon coordinates are bundled
+data/       inputs (see data/README.md); only the exon coordinates and map outlines are bundled
 src/        lp_common.py: constants, loaders, Wilson interval
-scripts/    01_derived_tables.py, 02_figures.py, 03_check.py
+scripts/    01_derived_tables.py, 02_figures.py, 03_check.py, 04_graphical_abstract.py
 preprocessing/  processing steps run on individual-level data in the EGP environment (documentation only, not run here)
 outputs/    created by the scripts (tables, figures, cache, check report)
 ```
